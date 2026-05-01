@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>소하고 선택 가이드</h1>
+<p>일단 연결 성공</p>
+</body>
+</html>
