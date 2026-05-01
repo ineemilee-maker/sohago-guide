@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>소하고 선택 가이드</title>
 </head>
+
 <body>
 
 <h2>🎯 소하고 선택 가이드</h2>
@@ -11,8 +12,47 @@
 <p>📊 졸업 기준: 192학점</p>
 <p>⏰ 2학년 전 과목 선택 중요</p>
 
-<button onclick="alert('탐구 선택 → 과학 과목 추천')">탐구 선택</button>
-<button onclick="alert('토론 선택 → 사회 과목 추천')">토론 선택</button>
+<div id="content">
+  <button onclick="selectTrack('탐구')">🔬 탐구 선택</button>
+  <button onclick="selectTrack('토론')">💬 토론 선택</button>
+</div>
+
+<script>
+function selectTrack(type) {
+  if (type === '탐구') {
+    document.getElementById("content").innerHTML = `
+      <h3>📚 추천 과목 (탐구)</h3>
+      <button onclick="nextStep()">물리학</button>
+      <button onclick="nextStep()">화학</button>
+      <button onclick="nextStep()">생명과학</button>
+      <button onclick="nextStep()">지구과학</button>
+    `;
+  } else {
+    document.getElementById("content").innerHTML = `
+      <h3>📚 추천 과목 (토론)</h3>
+      <button onclick="nextStep()">정치와 법</button>
+      <button onclick="nextStep()">사회문화</button>
+      <button onclick="nextStep()">윤리와 사상</button>
+    `;
+  }
+}
+
+function nextStep() {
+  document.getElementById("content").innerHTML = `
+    <h3>🚀 2학년 확장</h3>
+    <p>➡ 심화 과목 선택 예정</p>
+    <button onclick="finalStep()">다음</button>
+  `;
+}
+
+function finalStep() {
+  document.getElementById("content").innerHTML = `
+    <h3>📝 생기부 흐름</h3>
+    <p>선택한 과목 기반으로 진로 확장 완료</p>
+    <button onclick="location.reload()">다시 시작</button>
+  `;
+}
+</script>
 
 </body>
 </html>
