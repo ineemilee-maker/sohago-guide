@@ -12,13 +12,34 @@
 <p>📊 졸업 기준: 192학점</p>
 <p>⏰ 2학년 전 과목 선택 중요</p>
 
+<p id="today"></p>
+
 <div id="content">
   <button onclick="selectTrack('탐구')">🔬 탐구 선택</button>
   <button onclick="selectTrack('토론')">💬 토론 선택</button>
 </div>
 
 <script>
+// 🔥 지금 해야 할 것 자동 표시
+const month = new Date().getMonth() + 1;
+
+let msg = "";
+
+if (month === 4) msg = "🔥 전공 프로젝트 시작";
+else if (month === 5) msg = "🔥 진로 컨설팅 신청";
+else if (month === 6) msg = "🔥 탐구 심화 진행";
+else if (month === 7) msg = "🔥 활동 정리";
+else msg = "🔥 탐구 활동 유지";
+
+document.getElementById("today").innerText = msg;
+
+
+// 👉 선택 함수
 function selectTrack(type) {
+
+  // 선택 저장 (중요)
+  localStorage.setItem("track", type);
+
   if (type === '탐구') {
     document.getElementById("content").innerHTML = `
       <h3>📚 추천 과목 (탐구)</h3>
@@ -37,6 +58,8 @@ function selectTrack(type) {
   }
 }
 
+
+// 👉 다음 단계
 function nextStep() {
   document.getElementById("content").innerHTML = `
     <h3>🚀 2학년 확장</h3>
@@ -45,6 +68,8 @@ function nextStep() {
   `;
 }
 
+
+// 👉 마지막
 function finalStep() {
   document.getElementById("content").innerHTML = `
     <h3>📝 생기부 흐름</h3>
@@ -52,6 +77,14 @@ function finalStep() {
     <button onclick="location.reload()">다시 시작</button>
   `;
 }
+
+
+// 🔥 저장된 선택 불러오기
+const saved = localStorage.getItem("track");
+if (saved) {
+  selectTrack(saved);
+}
+
 </script>
 
 </body>
